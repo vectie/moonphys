@@ -14,31 +14,33 @@ pub fn physical_model_readiness(String, Array[String], Array[String], Array[Stri
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ModelMetadataInventory {
   model_id : String
-  link_count : Int
-  collision_shape_link_count : Int
-  inertial_link_count : Int
+  link_count : Int32
+  collision_shape_link_count : Int32
+  inertial_link_count : Int32
   missing_collision_shape_links : Array[String]
   missing_inertial_links : Array[String]
-  blocker_count : Int
+  blocker_count : Int32
   blocker_ids : Array[String]
   ready : Bool
   status : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn ModelMetadataInventory::equal(Self, Self) -> Bool
-pub fn ModelMetadataInventory::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ModelMetadataInventory::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn ModelMetadataInventory::not_equal(Self, Self) -> Bool
-pub fn ModelMetadataInventory::to_json(Self) -> Json
+pub fn ModelMetadataInventory::to_json(Self) -> @json.Json
 pub fn ModelMetadataInventory::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PhysicalModelReadiness {
   readiness_id : String
-  required_item_count : Int
-  authoritative_item_count : Int
-  assumed_item_count : Int
-  missing_item_count : Int
-  blocker_count : Int
+  required_item_count : Int32
+  authoritative_item_count : Int32
+  assumed_item_count : Int32
+  missing_item_count : Int32
+  blocker_count : Int32
   blocker_ids : Array[String]
   ready : Bool
   required_items : Array[String]
@@ -46,11 +48,11 @@ pub(all) struct PhysicalModelReadiness {
   assumed_items : Array[String]
   missing_items : Array[String]
   status : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn PhysicalModelReadiness::equal(Self, Self) -> Bool
-pub fn PhysicalModelReadiness::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PhysicalModelReadiness::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PhysicalModelReadiness::not_equal(Self, Self) -> Bool
-pub fn PhysicalModelReadiness::to_json(Self) -> Json
+pub fn PhysicalModelReadiness::to_json(Self) -> @json.Json
 pub fn PhysicalModelReadiness::to_repr(Self) -> @debug.Repr
 
 // Type aliases

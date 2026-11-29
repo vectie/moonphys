@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeAxisConstraint {
   constraint_id : String
   body_a_id : String
@@ -6,9 +7,10 @@ pub(all) struct RigidBodyHingeAxisConstraint {
   local_axis_a : Vec3
   local_axis_b : Vec3
   stiffness : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeAxisAssessment {
   constraint_id : String
   body_a_id : String
@@ -23,9 +25,10 @@ pub(all) struct RigidBodyHingeAxisAssessment {
   correction_axis : Vec3
   correction_angle_rad : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeAxisCorrection {
   assessment : RigidBodyHingeAxisAssessment
   inertia_a : RigidBodyInertia
@@ -38,16 +41,18 @@ pub(all) struct RigidBodyHingeAxisCorrection {
   velocity_delta_b_rad_s : Vec3
   angular_impulse_nms : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeJointConstraint {
   joint_id : String
   position : RigidBodyWorldDistanceConstraint
   axis : RigidBodyHingeAxisConstraint
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeJointAssessment {
   joint_id : String
   position : RigidBodyWorldConstraintResolution
@@ -57,7 +62,7 @@ pub(all) struct RigidBodyHingeJointAssessment {
   linear_impulse_ns : Double
   angular_impulse_nms : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_hinge_axis_constraint(

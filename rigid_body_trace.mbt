@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldFrame {
   frame_index : Int32
   time_s : Double
@@ -7,9 +8,10 @@ pub(all) struct RigidBodyHeightfieldFrame {
   resolution : ContactResolution
   after : RigidBodyState
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldTrace {
   trace_id : String
   environment : PhysicsEnvironment
@@ -21,7 +23,7 @@ pub(all) struct RigidBodyHeightfieldTrace {
   final_state : RigidBodyState
   status : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_heightfield_frame(

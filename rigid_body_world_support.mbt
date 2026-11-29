@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldSupportFrame {
   frame_index : Int32
   time_s : Double
@@ -11,9 +12,10 @@ pub(all) struct RigidBodyWorldSupportFrame {
   recovery : SupportRecoveryCorrection
   load : SupportLoadAssessment
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldSupportTrace {
   trace_id : String
   frame_count : Int32
@@ -27,7 +29,7 @@ pub(all) struct RigidBodyWorldSupportTrace {
   max_center_of_pressure_error_m : Double
   frames : Array[RigidBodyWorldSupportFrame]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn rigid_body_world_support_frame_status(

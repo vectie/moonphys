@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldHingeJointResolution {
   joint_id : String
   before_a : RigidBodyMotionState
@@ -11,9 +12,10 @@ pub(all) struct RigidBodyWorldHingeJointResolution {
   velocity_delta_a_rad_s : Vec3
   velocity_delta_b_rad_s : Vec3
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldHingeConstraintFrame {
   world_id : String
   hinge_constraint_count : Int32
@@ -27,9 +29,10 @@ pub(all) struct RigidBodyWorldHingeConstraintFrame {
   before : RigidBodyHeightfieldWorld
   after : RigidBodyHeightfieldWorld
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldHingeMotorStep {
   joint_id : String
   motor_step : JointMotorFrameStep
@@ -41,9 +44,10 @@ pub(all) struct RigidBodyWorldHingeMotorStep {
   after_a : RigidBodyMotionState
   after_b : RigidBodyMotionState
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldHingeMotorFrame {
   world_id : String
   motor_frame : JointMotorFrame
@@ -57,9 +61,10 @@ pub(all) struct RigidBodyWorldHingeMotorFrame {
   hinge_constraint_resolution : RigidBodyWorldHingeConstraintFrame
   after : RigidBodyHeightfieldWorld
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldHingeMotorTrace {
   trace_id : String
   frame_count : Int32
@@ -72,9 +77,10 @@ pub(all) struct RigidBodyWorldHingeMotorTrace {
   final_world : RigidBodyHeightfieldWorld
   status : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldWorldHingeMotorStep {
   frame_index : Int32
   time_s : Double
@@ -89,9 +95,10 @@ pub(all) struct RigidBodyHeightfieldWorldHingeMotorStep {
   resolved_hinge_constraint_count : Int32
   review_count : Int32
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldWorldHingeMotorTrace {
   trace_id : String
   heightfield_id : String
@@ -106,7 +113,7 @@ pub(all) struct RigidBodyHeightfieldWorldHingeMotorTrace {
   final_world : RigidBodyHeightfieldWorld
   status : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn angular_correction_basis(correction_rad : Vec3) -> Basis3 {

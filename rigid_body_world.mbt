@@ -1,20 +1,23 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBody {
   state : RigidBodyState
   collision_shape : CollisionShape
   external_force_n : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldPairContact {
   body_a_id : String
   body_b_id : String
   broadphase : CollisionPairProbe
   contact : CollisionContact
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldContactSchedule {
   world_id : String
   pair_count : Int32
@@ -23,9 +26,10 @@ pub(all) struct RigidBodyWorldContactSchedule {
   pairs : Array[RigidBodyWorldPairContact]
   manifold : CollisionContactManifold
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldPairResolution {
   body_a_id : String
   body_b_id : String
@@ -41,9 +45,10 @@ pub(all) struct RigidBodyWorldPairResolution {
   normal_impulse_ns : Double
   friction_impulse_ns : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldContactResolution {
   world_id : String
   schedule : RigidBodyWorldContactSchedule
@@ -54,9 +59,10 @@ pub(all) struct RigidBodyWorldContactResolution {
   before : RigidBodyHeightfieldWorld
   after : RigidBodyHeightfieldWorld
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldWorld {
   world_id : String
   environment : PhysicsEnvironment
@@ -66,9 +72,10 @@ pub(all) struct RigidBodyHeightfieldWorld {
   constraints : Array[RigidBodyWorldDistanceConstraint]
   motion_bodies : Array[RigidBodyJointFrameBody]
   hinge_constraints : Array[RigidBodyHingeJointConstraint]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBodyFrame {
   body_id : String
   before : RigidBodyState
@@ -81,9 +88,10 @@ pub(all) struct RigidBodyWorldBodyFrame {
   kinetic_energy_after_j : Double
   kinetic_energy_delta_j : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldWorldStep {
   frame_index : Int32
   time_s : Double
@@ -109,9 +117,10 @@ pub(all) struct RigidBodyHeightfieldWorldStep {
   kinetic_energy_after_j : Double
   kinetic_energy_delta_j : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHeightfieldWorldTrace {
   trace_id : String
   heightfield_id : String
@@ -122,7 +131,7 @@ pub(all) struct RigidBodyHeightfieldWorldTrace {
   final_world : RigidBodyHeightfieldWorld
   status : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_world_body(

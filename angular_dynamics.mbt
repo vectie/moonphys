@@ -1,18 +1,21 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyInertia {
   body_id : String
   diagonal_kg_m2 : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MassPropertyElement {
   element_id : String
   mass_kg : Double
   center_of_mass : Vec3
   inertia_about_center : RigidBodyInertia
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CompositeMassProperties {
   body_id : String
   element_count : Int32
@@ -20,20 +23,22 @@ pub(all) struct CompositeMassProperties {
   center_of_mass : Vec3
   inertia_about_center : RigidBodyInertia
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyAngularState {
   body_id : String
   orientation : Basis3
   angular_velocity_rad_s : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyAngularStep {
   dt_s : Double
   torque_nm : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_inertia(

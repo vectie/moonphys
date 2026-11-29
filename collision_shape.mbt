@@ -1,20 +1,23 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum CollisionShapeKind {
   SphereShape
   CapsuleShape
   BoxShape
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionShape {
   shape_id : String
   kind : CollisionShapeKind
   radius_m : Double
   half_height_m : Double
   half_extents_m : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionBounds {
   shape_id : String
   kind : CollisionShapeKind
@@ -23,9 +26,10 @@ pub(all) struct CollisionBounds {
   min : Vec3
   max : Vec3
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionPairProbe {
   shape_a_id : String
   shape_b_id : String
@@ -33,7 +37,7 @@ pub(all) struct CollisionPairProbe {
   separation_m : Double
   overlapping : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn nonnegative(value : Double) -> Double {

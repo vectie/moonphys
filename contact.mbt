@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContactProbe {
   probe_id : String
   position : Vec3
@@ -8,9 +9,10 @@ pub(all) struct ContactProbe {
   in_contact : Bool
   local_grade : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HeightfieldContactPatch {
   patch_id : String
   center : Vec3
@@ -24,9 +26,10 @@ pub(all) struct HeightfieldContactPatch {
   average_surface_normal : Vec3
   samples : Array[ContactProbe]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContactPatchLoadSample {
   probe_id : String
   position : Vec3
@@ -36,9 +39,10 @@ pub(all) struct ContactPatchLoadSample {
   normal_force_n : Double
   pressure_pa : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContactPatchLoadAssessment {
   patch_id : String
   sample_count : Int32
@@ -52,9 +56,10 @@ pub(all) struct ContactPatchLoadAssessment {
   average_pressure_pa : Double
   samples : Array[ContactPatchLoadSample]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContactPatchWrenchAssessment {
   patch_id : String
   reference_point : Vec3
@@ -65,7 +70,7 @@ pub(all) struct ContactPatchWrenchAssessment {
   normal_force_n : Double
   loaded_sample_count : Int32
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn heightfield_contact_probe(

@@ -1,13 +1,15 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Heightfield {
   field_id : String
   rows : Int32
   cols : Int32
   cell_size_m : Double
   elevations_m : Array[Double]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HeightfieldSample {
   field_id : String
   row : Int32
@@ -18,7 +20,7 @@ pub(all) struct HeightfieldSample {
   local_grade_x : Double
   local_grade_y : Double
   surface_normal : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn heightfield(

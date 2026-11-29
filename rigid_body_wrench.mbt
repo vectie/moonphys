@@ -1,17 +1,20 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyMotionState {
   body_id : String
   linear : RigidBodyState
   angular : RigidBodyAngularState
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWrench {
   force_n : Vec3
   torque_nm : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWrenchStep {
   before : RigidBodyMotionState
   wrench : RigidBodyWrench
@@ -25,7 +28,7 @@ pub(all) struct RigidBodyWrenchStep {
   kinetic_energy_delta_j : Double
   after : RigidBodyMotionState
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_motion_state(

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBodyEnvelope {
   body_id : String
   sample_count : Int32
@@ -8,9 +9,10 @@ pub(all) struct RigidBodyWorldBodyEnvelope {
   max_kinetic_energy_j : Double
   max_linear_momentum_kg_mps : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldTraceEnvelope {
   trace_id : String
   frame_count : Int32
@@ -34,7 +36,7 @@ pub(all) struct RigidBodyWorldTraceEnvelope {
   max_frame_kinetic_energy_delta_j : Double
   body_envelopes : Array[RigidBodyWorldBodyEnvelope]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn envelope_min_double(a : Double, b : Double) -> Double {

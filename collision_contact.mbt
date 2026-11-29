@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionContact {
   shape_a_id : String
   shape_b_id : String
@@ -8,9 +9,10 @@ pub(all) struct CollisionContact {
   penetration_depth_m : Double
   in_contact : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionContactManifold {
   manifold_id : String
   contacts : Array[CollisionContact]
@@ -18,9 +20,10 @@ pub(all) struct CollisionContactManifold {
   max_penetration_m : Double
   average_normal : Vec3
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CollisionManifoldResolution {
   before : RigidBodyState
   after : RigidBodyState
@@ -36,7 +39,7 @@ pub(all) struct CollisionManifoldResolution {
   normal_impulse_ns : Double
   friction_impulse_ns : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn contact_normal(from : Vec3, to : Vec3) -> Vec3 {

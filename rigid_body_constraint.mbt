@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldDistanceConstraint {
   constraint_id : String
   body_a_id : String
@@ -7,9 +8,10 @@ pub(all) struct RigidBodyWorldDistanceConstraint {
   anchor_b_m : Vec3
   rest_length_m : Double
   stiffness : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldConstraintResolution {
   constraint_id : String
   body_a_id : String
@@ -31,9 +33,10 @@ pub(all) struct RigidBodyWorldConstraintResolution {
   velocity_delta_b : Vec3
   impulse_ns : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldConstraintFrame {
   world_id : String
   constraint_count : Int32
@@ -44,7 +47,7 @@ pub(all) struct RigidBodyWorldConstraintFrame {
   before : RigidBodyHeightfieldWorld
   after : RigidBodyHeightfieldWorld
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_world_distance_constraint(

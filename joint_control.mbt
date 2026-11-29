@@ -1,28 +1,32 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointLimit {
   joint_id : String
   min_position_rad : Double
   max_position_rad : Double
   max_velocity_rad_s : Double
   max_torque_nm : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointMotorState {
   joint_id : String
   position_rad : Double
   velocity_rad_s : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointMotorCommand {
   joint_id : String
   target_position_rad : Double
   target_velocity_rad_s : Double
   feedforward_torque_nm : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointVelocityLimitedCommand {
   command : JointMotorCommand
   desired_position_rad : Double
@@ -32,16 +36,18 @@ pub(all) struct JointVelocityLimitedCommand {
   velocity_limited : Bool
   position_limited : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointServoConfig {
   joint_id : String
   stiffness_nm_per_rad : Double
   damping_nm_s_per_rad : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointServoOutput {
   joint_id : String
   position_error_rad : Double
@@ -49,9 +55,10 @@ pub(all) struct JointServoOutput {
   commanded_torque_nm : Double
   saturated : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointMotorStep {
   before : JointMotorState
   after : JointMotorState
@@ -63,18 +70,20 @@ pub(all) struct JointMotorStep {
   work_j : Double
   absolute_work_j : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointMotorFrameStep {
   command : JointMotorCommand
   motor_step : JointMotorStep
   position_within_limits : Bool
   velocity_within_limits : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct JointMotorFrame {
   frame_id : String
   dt_s : Double
@@ -89,7 +98,7 @@ pub(all) struct JointMotorFrame {
   total_absolute_work_j : Double
   steps : Array[JointMotorFrameStep]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn joint_limit(

@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PhysicsEnvironment {
   environment_id : String
   gravity_mps2 : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn lunar_environment() -> PhysicsEnvironment {

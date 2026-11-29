@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CapturePointAssessment {
   com_position : Vec3
   com_velocity : Vec3
@@ -9,7 +10,7 @@ pub(all) struct CapturePointAssessment {
   capture_margin_m : Double
   stable : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn capture_point_status(

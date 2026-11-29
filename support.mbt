@@ -1,13 +1,15 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SupportFootprint {
   footprint_id : String
   center : Vec3
   half_length_m : Double
   half_width_m : Double
   active : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SupportAssessment {
   support_count : Int32
   com_projection : Vec3
@@ -22,9 +24,10 @@ pub(all) struct SupportAssessment {
   support_polygon_vertex_count : Int32
   stable : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SupportRecoveryCorrection {
   support_count : Int32
   source_point : Vec3
@@ -35,9 +38,10 @@ pub(all) struct SupportRecoveryCorrection {
   stable_without_shift : Bool
   recoverable : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SupportLoad {
   footprint_id : String
   contact_point : Vec3
@@ -45,9 +49,10 @@ pub(all) struct SupportLoad {
   normal_force_n : Double
   contact_torque_nm : Vec3
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SupportLoadAssessment {
   load_count : Int32
   center_of_mass : Vec3
@@ -59,9 +64,10 @@ pub(all) struct SupportLoadAssessment {
   loads : Array[SupportLoad]
   balanced : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TractionAssessment {
   contact_id : String
   material : MaterialContactModel
@@ -72,7 +78,7 @@ pub(all) struct TractionAssessment {
   margin_n : Double
   slipping : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn support_footprint(

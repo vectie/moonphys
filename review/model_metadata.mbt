@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ModelMetadataInventory {
   model_id : String
   link_count : Int32
@@ -10,9 +11,10 @@ pub(all) struct ModelMetadataInventory {
   blocker_ids : Array[String]
   ready : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PhysicalModelReadiness {
   readiness_id : String
   required_item_count : Int32
@@ -27,7 +29,7 @@ pub(all) struct PhysicalModelReadiness {
   assumed_items : Array[String]
   missing_items : Array[String]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn missing_metadata_links(

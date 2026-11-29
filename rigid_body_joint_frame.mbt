@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyJointFrameBody {
   body_id : String
   state : RigidBodyMotionState
   inertia : RigidBodyInertia
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyHingeJointFrameAssessment {
   frame_id : String
   body_count : Int32
@@ -18,7 +20,7 @@ pub(all) struct RigidBodyHingeJointFrameAssessment {
   angular_impulse_nms : Double
   joints : Array[RigidBodyHingeJointAssessment]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_joint_frame_body(

@@ -1,10 +1,11 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldCenterOfMassTarget {
   center_of_mass : Vec3
   center_of_mass_velocity : Vec3
   total_mass_kg : Double
   nominal_com_height_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_world_center_of_mass_target(

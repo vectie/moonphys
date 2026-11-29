@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldDynamicSupportFrame {
   frame_index : Int32
   time_s : Double
@@ -9,9 +10,10 @@ pub(all) struct RigidBodyWorldDynamicSupportFrame {
   capture_point_assessment : CapturePointAssessment
   capture_support_recovery : SupportRecoveryCorrection
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldDynamicSupportTrace {
   trace_id : String
   frame_count : Int32
@@ -23,7 +25,7 @@ pub(all) struct RigidBodyWorldDynamicSupportTrace {
   max_capture_recovery_shift_m : Double
   frames : Array[RigidBodyWorldDynamicSupportFrame]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn rigid_body_world_dynamic_support_frame_status(

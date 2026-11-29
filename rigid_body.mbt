@@ -1,20 +1,23 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyState {
   body_id : String
   mass_kg : Double
   collision_radius_m : Double
   position : Vec3
   velocity : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MaterialContactModel {
   material_id : String
   friction_coefficient : Double
   restitution_coefficient : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HeightfieldCollision {
   body_id : String
   sample : HeightfieldSample
@@ -26,16 +29,17 @@ pub(all) struct HeightfieldCollision {
   tangent_speed_mps : Double
   in_contact : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContactResolution {
   before : RigidBodyState
   after : RigidBodyState
   collision : HeightfieldCollision
   material : MaterialContactModel
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_state(

@@ -1,19 +1,22 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ArticulatedLinkSpec {
   link_id : String
   parent_link_id : String
   joint_id : String
   parent_offset_m : Vec3
   joint_axis : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ArticulatedJointPosition {
   joint_id : String
   position_rad : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ArticulatedLinkPose {
   link_id : String
   parent_link_id : String
@@ -22,16 +25,17 @@ pub(all) struct ArticulatedLinkPose {
   local_transform : Transform3
   world_transform : Transform3
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ArticulatedPoseTree {
   root_transform : Transform3
   link_count : Int32
   missing_parent_count : Int32
   links : Array[ArticulatedLinkPose]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn articulated_link_spec(

@@ -1,15 +1,17 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct KinematicBodyState {
   body_id : String
   position : Vec3
   velocity : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct KinematicStep {
   dt_s : Double
   acceleration : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn kinematic_body_state(

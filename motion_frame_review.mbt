@@ -1,12 +1,14 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MotionContactEvidence {
   contact_id : String
   footprint : SupportFootprint
   patch : HeightfieldContactPatch
   applied_force_n : Vec3
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MotionContactReview {
   contact_id : String
   footprint_id : String
@@ -24,9 +26,10 @@ pub(all) struct MotionContactReview {
   traction : TractionAssessment
   ready : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MotionFrameReview {
   review_id : String
   contact_count : Int32
@@ -54,9 +57,10 @@ pub(all) struct MotionFrameReview {
   blockers : Array[String]
   ready : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MotionFrameTraceReview {
   trace_id : String
   frame_count : Int32
@@ -86,9 +90,10 @@ pub(all) struct MotionFrameTraceReview {
   blockers : Array[String]
   ready : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MotionHingeReplayReview {
   review_id : String
   motion_trace_id : String
@@ -119,7 +124,7 @@ pub(all) struct MotionHingeReplayReview {
   blockers : Array[String]
   ready : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn motion_contact_evidence(

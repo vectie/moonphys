@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldReplayReview {
   trace_id : String
   frame_count : Int32
@@ -37,7 +38,7 @@ pub(all) struct RigidBodyWorldReplayReview {
   blocker_count : Int32
   blockers : Array[String]
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn rigid_body_world_replay_review_blockers(

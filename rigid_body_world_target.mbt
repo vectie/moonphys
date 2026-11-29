@@ -1,12 +1,14 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBodyTarget {
   body_id : String
   target_position : Vec3
   target_velocity : Vec3
   max_correction_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBodyTargetStep {
   body_id : String
   before : RigidBodyState
@@ -18,9 +20,10 @@ pub(all) struct RigidBodyWorldBodyTargetStep {
   matched : Bool
   within_limit : Bool
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RigidBodyWorldBodyTargetFrame {
   world_id : String
   target_count : Int32
@@ -31,7 +34,7 @@ pub(all) struct RigidBodyWorldBodyTargetFrame {
   before : RigidBodyHeightfieldWorld
   after : RigidBodyHeightfieldWorld
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn rigid_body_world_body_target(
