@@ -1,5 +1,7 @@
 # MoonPhys
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 `vectie/moonphys@0.2.0` is a standalone MoonBit module for rigid-body integration,
 collision and contact, articulated kinematics, joint control, heightfield worlds,
 support assessments, and typed physical review records. It was extracted from
