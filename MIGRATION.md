@@ -2,7 +2,7 @@
 
 This is the local, unpublished module `vectie/moonphys@0.1.0`. Its implementation
 was extracted on 2026-10-23 from `vectie/moonmoon@0.1.0` at repository HEAD
-`38a9791b260516e67814d9e4c2aba52875880d02`; the original physics path's last commit
+`38a9791b260516e67814d9e4c2aba52875880d02`. The original physics path's last commit
 was `ba21f3985baeeb02a97bb03f0ad2f086ee27ef24`. MoonMoon's pre-existing dirty change
 to `ui/rabbita-moon/moon.mod` was preserved.
 
@@ -37,15 +37,15 @@ implementation to maintain. The original Apache-2.0 license is copied to `LICENS
 The current formatter normalizes `Int` to its `Int32` alias, defaulted parameter
 labels from `?` to `~`, trailing commas, and line wrapping. These syntax-only edits
 are allowed by the provenance audit. String/character literal contents remain
-exact. The only additional visibility edit is the geometry normalization helper;
-no equations, thresholds, enum cases, record fields, or JSON field names changed.
+exact. The only additional visibility edit is the geometry normalization helper.
+No equations, thresholds, enum cases, record fields, or JSON field names changed.
 
 ## Compatibility and dependency boundary
 
 MoonMoon's `src/moonphys/compatibility.mbt` and
 `src/moonphys/review/compatibility.mbt` are generated `pub using` facades. They
 forward all **233 original root declarations** and **4 review declarations**.
-Methods resolve through the canonical public type owner rather than copied
+Methods resolve through the canonical public type owner instead of copied
 definitions. Consumers can mix a legacy `@moonphys.Vec3`, a new
 `@physics.Vec3`, and `@geometry.Vec3` without conversion. Physical records likewise
 have one canonical identity. Generated interfaces document these owners.
@@ -55,9 +55,8 @@ package-qualified spelling. For the one original enum, use
 `@legacy.CollisionShapeKind::SphereShape` (likewise `CapsuleShape` and `BoxShape`),
 or a constructor inferred from a known `CollisionShapeKind`, instead of
 `@legacy.SphereShape`. The enum type, cases, and encoding are unchanged. Existing
-MoonMoon consumers needed no source changes for this qualification issue. Three
-new compatibility test cases typecheck geometry/method lookup, physics records
-and enum matching, and review-record identity; execution remains deferred.
+MoonMoon consumers needed no source changes for this qualification issue. Three new compatibility test cases typecheck geometry/method lookup, physics
+records and enum matching, and review-record identity. Execution remains deferred.
 
 The dependency graph is:
 
@@ -70,9 +69,9 @@ MoonMoon / MoonRobo consumers
 ```
 
 MoonPhys imports no MoonMoon or MoonRobo package, terrain/catalog/mission data,
-robot SDK, UI, Python, MuJoCo, or training backend. The physical approximations and
-review calculations retain their original scope; extraction does not introduce a
-new external simulator or make a numerical parity claim about one.
+robot SDK, UI, Python, MuJoCo, or training backend. The physical approximations and review calculations retain their original scope.
+Extraction does not introduce a new external simulator or make a numerical
+parity claim about one.
 
 Local workspace membership is explicit:
 
@@ -82,8 +81,8 @@ Local workspace membership is explicit:
 | MoonMoon `moon.work` | `.`, `../moonphys`, `../moonnum` |
 | MoonMoon `ui/rabbita-moon/moon.work` | `.`, `../..`, `../../../moonnum`, `../../../moonphys` |
 
-`moon.mod` declares `vectie/moonnum@0.1.0`; MoonMoon declares both new modules at
-`0.1.0`. Workspaces supply these unpublished modules locally. No package was
+`moon.mod` declares `vectie/moonnum@0.1.0`, and MoonMoon declares both new modules
+at `0.1.0`. Workspaces supply these unpublished modules locally. No package was
 published and no remote dependency was substituted for the local implementations.
 
 ## Reproduction and verification
@@ -117,7 +116,6 @@ Completed compilation checks (no test execution):
 The toolchain's `all` selection checks Wasm, Wasm GC, JavaScript, and native here.
 It typechecks the test sources, including original tests and the new compatibility
 contracts. Existing deprecation/unused-import warnings remain. No test, simulation,
-training, hardware operation, or external physics calculation was run. Numerical
-behavior is supported by the unchanged algorithms and compile-time API audit;
-runtime regression results are intentionally pending until the user makes the
-machine available.
+training, hardware operation, or external physics calculation was run. Numerical behavior is supported by the unchanged algorithms and compile-time API
+audit. Runtime regression results are intentionally pending until the user makes
+the machine available.
