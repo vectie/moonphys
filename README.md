@@ -1,11 +1,15 @@
 # MoonPhys
 
-`vectie/moonphys@0.1.0` is a standalone MoonBit module for rigid-body integration,
+`vectie/moonphys@0.2.0` is a standalone MoonBit module for rigid-body integration,
 collision and contact, articulated kinematics, joint control, heightfield worlds,
 support assessments, and typed physical review records. It was extracted from
 MoonMoon's `src/moonphys` without changing its physical algorithms or JSON fields.
 Source lives at [vectie/moonphys](https://github.com/vectie/moonphys); source
 publication is separate from a Mooncakes registry release.
+
+The [articulation package](articulation/README.md) adds coupled floating-base
+dynamics, hinge motors, convex mesh contacts and deterministic CPU stepping.
+The root and review APIs remain available.
 
 Import the root package as `vectie/moonphys`, and the model metadata review package
 as `vectie/moonphys/review`. Existing users of

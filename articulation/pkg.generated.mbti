@@ -1,0 +1,113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonphys/articulation"
+
+import {
+  "vectie/moonnum/geometry",
+}
+
+// Values
+pub fn orientation(Double, Double, Double, Double) -> @geometry.Basis3 raise
+
+// Errors
+
+// Types and methods
+pub(all) struct Contact {
+  a : Int32
+  b : Int32
+  point : @geometry.Vec3
+  normal : @geometry.Vec3
+  distance : Double
+}
+
+pub(all) struct Frame {
+  pose : @geometry.Transform3
+  velocity : @geometry.Vec3
+  angular : @geometry.Vec3
+  acceleration_bias : @geometry.Vec3
+  angular_bias : @geometry.Vec3
+}
+
+pub(all) struct Hinge {
+  axis : @geometry.Vec3
+  anchor : @geometry.Vec3
+  reference : Double
+  lower : Double
+  upper : Double
+  armature : Double
+  damping : Double
+  friction_loss : Double
+  kp : Double
+  kd : Double
+  min_force : Double
+  max_force : Double
+}
+
+pub struct Hull {
+  link : Int32
+  // private fields
+}
+pub fn Hull::new(Int32, Array[@geometry.Vec3]) -> Self raise
+pub fn Hull::support(Self, @geometry.Transform3, @geometry.Vec3) -> @geometry.Vec3
+
+pub(all) struct Link {
+  parent : Int32
+  hinge : Int32
+  offset : @geometry.Transform3
+  center : @geometry.Vec3
+  mass : Double
+  principal : @geometry.Basis3
+  inertia : @geometry.Vec3
+}
+
+pub struct Motion {
+  frames : Array[Frame]
+  // private fields
+}
+pub fn Motion::bias(Self) -> Array[Double]
+pub fn Motion::contacts(Self, margin? : Double, self_collision? : Bool) -> Array[Contact]
+pub fn Motion::hinge_inertia(Self) -> Array[Double]
+pub fn Motion::jacobian(Self, Int32, @geometry.Vec3) -> Array[@geometry.Vec3] raise
+
+pub(all) struct Pad {
+  link : Int32
+  center : @geometry.Vec3
+  radius : Double
+}
+
+pub(all) struct Pair {
+  a : PairShape?
+  b : PairShape
+  sliding : Bool
+}
+
+pub(all) enum PairShape {
+  Capsule(Int32, @geometry.Vec3, @geometry.Vec3, Double)
+  Solid(Hull)
+}
+pub fn PairShape::lowest(Self, @geometry.Transform3) -> Double
+pub fn PairShape::owner(Self) -> Int32
+
+pub(all) struct State {
+  q : Array[Double]
+  v : Array[Double]
+}
+
+pub struct Tree {
+  links : Array[Link]
+  hinges : Array[Hinge]
+  pads : Array[Pad]
+  hulls : Array[Hull]
+  pairs : Array[Pair]
+  gravity : @geometry.Vec3
+  floor : Double?
+  fixed_root : Bool
+  // private fields
+}
+pub fn Tree::forces(Self, State, Array[Double]) -> Array[Double] raise
+pub fn Tree::forward(Self, State) -> Motion raise
+pub fn Tree::new(Array[Link], Array[Hinge], Array[Pad], hulls? : Array[Hull], pairs? : Array[Pair], gravity? : @geometry.Vec3, fixed_root? : Bool, floor? : Double?) -> Self raise
+pub fn Tree::step(Self, State, Array[Double], Double, friction? : Double, ground_friction? : Double, root_force? : @geometry.Vec3, powered? : Bool, self_collision? : Bool) -> State raise
+
+// Type aliases
+
+// Traits
